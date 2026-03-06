@@ -1,0 +1,298 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Dashboard - Quản lý Nhân Sự</title>
+
+    <link href="../vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+    <link href="../css/sb-admin-2.min.css" rel="stylesheet">
+</head>
+
+<body id="page-top">
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="../index.html">
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-users-cog"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">Quản lý Nhân Sự</div>
+            </a>
+
+            <hr class="sidebar-divider my-0">
+
+            <li class="nav-item active">
+                <a class="nav-link" href="../index.html">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider">
+
+            <div class="sidebar-heading">Quản lý</div>
+
+            <li class="nav-item">
+                <a class="nav-link" href="employees.html">
+                    <i class="fas fa-fw fa-users"></i>
+                    <span>Nhân viên</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="departments.html">
+                    <i class="fas fa-fw fa-building"></i>
+                    <span>Phòng ban</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="attendance.html">
+                    <i class="fas fa-fw fa-clock"></i>
+                    <span>Chấm công</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="salary-grades.html">
+                    <i class="fas fa-fw fa-layer-group"></i>
+                    <span>Bậc lương</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="payroll.html">
+                    <i class="fas fa-fw fa-dollar-sign"></i>
+                    <span>Lương</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="leave-requests.html">
+                    <i class="fas fa-fw fa-calendar-times"></i>
+                    <span>Nghỉ phép</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="notifications.html">
+                    <i class="fas fa-fw fa-bell"></i>
+                    <span>Thông báo</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="chat.html">
+                    <i class="fas fa-fw fa-comments"></i>
+                    <span>Chat nội bộ</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider d-none d-md-block">
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+        </ul>
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small admin-name">Admin</span>
+                                <i class="fas fa-user-circle fa-2x"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <a class="dropdown-item logout-btn" href="login.html">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Đăng xuất
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Page Content -->
+                <div class="container-fluid">
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
+                    </div>
+
+                    <!-- Content Row - Stats Cards -->
+                    <div class="row">
+                        <!-- Total Employees Card -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-primary shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                                Tổng nhân viên</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalEmployees">0
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pending Employees Card -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-warning shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                                Chờ duyệt</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="pendingEmployees">0
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-user-clock fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Departments Card -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-info shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                                Phòng ban</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalDepartments">0
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-building fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Today Attendance Card -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-success shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                                Chấm công hôm nay</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="todayAttendance">0
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-clock fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="row">
+                        <div class="col-lg-12 mb-4">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">Thao tác nhanh</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row text-center">
+                                        <div class="col-md-3 mb-3">
+                                            <a href="employees.html" class="btn btn-primary btn-icon-split btn-lg">
+                                                <span class="icon text-white-50">
+                                                    <i class="fas fa-users"></i>
+                                                </span>
+                                                <span class="text">Quản lý Nhân viên</span>
+                                            </a>
+                                        </div>
+                                        <div class="col-md-3 mb-3">
+                                            <a href="departments.html" class="btn btn-info btn-icon-split btn-lg">
+                                                <span class="icon text-white-50">
+                                                    <i class="fas fa-building"></i>
+                                                </span>
+                                                <span class="text">Quản lý Phòng ban</span>
+                                            </a>
+                                        </div>
+                                        <div class="col-md-3 mb-3">
+                                            <a href="attendance.html" class="btn btn-success btn-icon-split btn-lg">
+                                                <span class="icon text-white-50">
+                                                    <i class="fas fa-clock"></i>
+                                                </span>
+                                                <span class="text">Quản lý Chấm công</span>
+                                            </a>
+                                        </div>
+                                        <div class="col-md-3 mb-3">
+                                            <a href="payroll.html" class="btn btn-warning btn-icon-split btn-lg">
+                                                <span class="icon text-white-50">
+                                                    <i class="fas fa-dollar-sign"></i>
+                                                </span>
+                                                <span class="text">Quản lý Lương</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="row text-center mt-3">
+                                        <div class="col-md-3 mb-3">
+                                            <a href="chat.html" class="btn btn-secondary btn-icon-split btn-lg">
+                                                <span class="icon text-white-50">
+                                                    <i class="fas fa-comments"></i>
+                                                </span>
+                                                <span class="text">Chat nội bộ</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy; Quản lý Nhân Sự 2025</span>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <script src="../vendor/jquery/jquery.min.js"></script>
+    <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="../js/sb-admin-2.min.js"></script>
+    <script src="../assets/js/auth.js?v=6"></script>
+    <script src="../assets/js/dashboard.js?v=6"></script>
+</body>
+
+</html>

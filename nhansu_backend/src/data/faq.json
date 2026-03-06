@@ -1,0 +1,403 @@
+[
+  {
+    "id": 1,
+    "question": "Làm sao tạo đơn nghỉ phép?",
+    "answer": "Vào mục Nghỉ phép > Tạo đơn, chọn loại nghỉ (ANNUAL/SICK/PERSONAL/UNPAID), nhập ngày bắt đầu-kết thúc và lý do rồi gửi.",
+    "tags": ["leave", "nghi phep", "don", "approve", "tao don", "xin nghi"]
+  },
+  {
+    "id": 2,
+    "question": "Đơn nghỉ phép mất bao lâu duyệt?",
+    "answer": "Quản lý phòng ban duyệt trước, sau đó Admin (nếu quy định). Bạn có thể theo dõi trạng thái tại Danh sách đơn nghỉ.",
+    "tags": ["leave", "approval", "manager", "admin", "thoi gian", "duyet"]
+  },
+  {
+    "id": 3,
+    "question": "Không check-out được thì làm gì?",
+    "answer": "Kiểm tra kết nối mạng, thử lại mã QR OUT. Nếu vẫn lỗi, báo Admin để tạo bản ghi thủ công hoặc dùng tính năng ensure attendance.",
+    "tags": ["attendance", "checkout", "qr", "loi", "khong duoc"]
+  },
+  {
+    "id": 4,
+    "question": "Xem bảng lương ở đâu?",
+    "answer": "Vào Bảng lương > chọn tháng/năm. Nếu cần bản PDF, xuất tại cùng màn hình.",
+    "tags": ["payroll", "salary", "luong", "bang luong", "xem luong"]
+  },
+  {
+    "id": 5,
+    "question": "Chat nội bộ không nhận tin nhắn?",
+    "answer": "Kiểm tra mạng và đăng nhập. Với nhân viên: chỉ xem được hội thoại phòng ban hoặc 1-1. Admin có thể xem tất cả.",
+    "tags": ["chat", "tin nhan", "admin", "employee", "khong nhan"]
+  },
+  {
+    "id": 6,
+    "question": "Cách tải/đổi ảnh đại diện?",
+    "answer": "Vào Hồ sơ > Đổi ảnh đại diện, chọn ảnh và lưu. Ảnh sẽ hiển thị trong chat và danh bạ.",
+    "tags": ["avatar", "profile", "anh dai dien", "doi anh"]
+  },
+  {
+    "id": 7,
+    "question": "Ứng dụng không quét được QR?",
+    "answer": "Cho phép camera, đủ sáng, thử làm sạch ống kính. Nếu vẫn lỗi, lấy mã QR thủ công từ Admin.",
+    "tags": ["attendance", "qr", "camera", "quét", "scan"]
+  },
+  {
+    "id": 8,
+    "question": "Làm sao gửi kèm ảnh trong chat?",
+    "answer": "Trong phòng chat, bấm icon ảnh, chọn từ thư viện; hệ thống sẽ upload và gửi kèm liên kết ảnh.",
+    "tags": ["chat", "image", "file", "gui anh", "dinh kem"]
+  },
+  {
+    "id": 9,
+    "question": "Hủy hoặc sửa đơn nghỉ phép thế nào?",
+    "answer": "Vào Nghỉ phép > Danh sách đơn > chọn đơn trạng thái PENDING rồi chọn Hủy. Nếu đã duyệt/từ chối thì không sửa được, tạo đơn mới.",
+    "tags": ["leave", "cancel", "update", "pending", "huy don", "sua don"]
+  },
+  {
+    "id": 10,
+    "question": "Bị từ chối đơn nghỉ thì xem lý do ở đâu?",
+    "answer": "Trong Danh sách đơn nghỉ, mở chi tiết đơn để xem lý do từ chối (rejection_reason) do quản lý ghi.",
+    "tags": ["leave", "reject", "reason", "manager", "tu choi", "ly do"]
+  },
+  {
+    "id": 11,
+    "question": "Sai vị trí/GPS khi chấm công?",
+    "answer": "Đảm bảo đứng trong khu vực được phép, bật GPS/định vị chính xác. Nếu vẫn lỗi, báo Admin để tạo bản ghi thủ công.",
+    "tags": ["attendance", "gps", "location", "qr", "vi tri", "dinh vi"]
+  },
+  {
+    "id": 12,
+    "question": "Không thấy thông báo mới?",
+    "answer": "Kéo refresh trang Thông báo. Kiểm tra badge chuông; cần đăng nhập đúng tài khoản. Thông báo chỉ hiển thị nếu thuộc công ty/phòng ban của bạn.",
+    "tags": ["notification", "badge", "unread", "thong bao", "chuong"]
+  },
+  {
+    "id": 13,
+    "question": "Quên check-out thì sao?",
+    "answer": "Báo Admin/HR để tạo bản ghi thủ công hoặc chạy chức năng ensure attendance. Ghi chú rõ thời gian ra.",
+    "tags": ["attendance", "checkout", "miss", "admin", "quen", "bo quen"]
+  },
+  {
+    "id": 14,
+    "question": "Thắc mắc về bảng lương?",
+    "answer": "Vào Bảng lương > chọn tháng, kiểm tra chi tiết. Nếu số liệu sai, liên hệ HR/Admin kèm ảnh/chứng từ.",
+    "tags": ["payroll", "salary", "issue", "hr", "thac mac", "sai"]
+  },
+  {
+    "id": 15,
+    "question": "Xuất lương ra PDF được không?",
+    "answer": "Trong màn Bảng lương, chọn tháng rồi dùng nút xuất/tải (nếu có). Nếu chưa có nút, liên hệ Admin để xuất giúp.",
+    "tags": ["payroll", "pdf", "export", "xuat", "tai ve"]
+  },
+  {
+    "id": 16,
+    "question": "Đổi mật khẩu ở đâu?",
+    "answer": "Vào Hồ sơ/Cài đặt > Đổi mật khẩu, nhập mật khẩu cũ và mật khẩu mới rồi lưu.",
+    "tags": ["password", "change", "profile", "doi mat khau", "mat khau"]
+  },
+  {
+    "id": 17,
+    "question": "Chat không hiện avatar?",
+    "answer": "Vào Hồ sơ > Đổi ảnh đại diện rồi tải ảnh mới. Ảnh sẽ hiển thị sau khi tải và tải lại màn chat.",
+    "tags": ["chat", "avatar", "profile", "image", "khong hien"]
+  },
+  {
+    "id": 18,
+    "question": "Các loại nghỉ phép là gì?",
+    "answer": "Có 4 loại: ANNUAL (nghỉ phép năm), SICK (nghỉ ốm), PERSONAL (nghỉ cá nhân), UNPAID (nghỉ không lương). Chọn đúng loại khi tạo đơn.",
+    "tags": ["leave", "loai nghi", "annual", "sick", "personal", "unpaid"]
+  },
+  {
+    "id": 19,
+    "question": "Nghỉ phép năm có bao nhiêu ngày?",
+    "answer": "Số ngày nghỉ phép năm tùy theo quy định công ty và thâm niên. Xem chi tiết trong Hồ sơ hoặc liên hệ HR để biết số ngày còn lại.",
+    "tags": ["leave", "annual", "so ngay", "quy dinh", "tham nien"]
+  },
+  {
+    "id": 20,
+    "question": "Chấm công bằng QR như thế nào?",
+    "answer": "Vào màn Chấm công, bấm Quét QR, đưa camera vào mã QR IN (vào) hoặc QR OUT (ra). Đảm bảo đủ sáng và trong khu vực cho phép.",
+    "tags": ["attendance", "qr", "cham cong", "quét", "scan qr"]
+  },
+  {
+    "id": 21,
+    "question": "Quên check-in thì làm sao?",
+    "answer": "Báo ngay cho Admin/HR để tạo bản ghi thủ công. Cung cấp thời gian vào chính xác để họ cập nhật.",
+    "tags": ["attendance", "checkin", "miss", "quen", "bo quen", "admin"]
+  },
+  {
+    "id": 22,
+    "question": "Xem lịch sử chấm công ở đâu?",
+    "answer": "Vào màn Chấm công > Lịch sử hoặc Báo cáo. Bạn có thể xem theo ngày, tuần, tháng để kiểm tra giờ vào/ra.",
+    "tags": ["attendance", "lich su", "bao cao", "xem", "kiem tra"]
+  },
+  {
+    "id": 23,
+    "question": "Lương tháng này bao nhiêu?",
+    "answer": "Vào Bảng lương > chọn tháng hiện tại để xem chi tiết. Nếu chưa có, đợi HR tính toán và cập nhật.",
+    "tags": ["payroll", "salary", "luong", "thang nay", "bao nhieu"]
+  },
+  {
+    "id": 24,
+    "question": "Bảng lương gồm những gì?",
+    "answer": "Bảng lương thường gồm: lương cơ bản, phụ cấp, thưởng, các khoản khấu trừ (bảo hiểm, thuế), tổng lương thực nhận.",
+    "tags": ["payroll", "salary", "chi tiet", "phu cap", "thuong", "khau tru"]
+  },
+  {
+    "id": 25,
+    "question": "Gửi file trong chat được không?",
+    "answer": "Có, bạn có thể gửi ảnh và file trong chat. Bấm icon đính kèm, chọn file từ thiết bị. Kích thước tối đa 5MB.",
+    "tags": ["chat", "file", "gui file", "dinh kem", "anh", "document"]
+  },
+  {
+    "id": 26,
+    "question": "Admin chat với nhân viên như thế nào?",
+    "answer": "Admin có thể chat với bất kỳ nhân viên nào. Vào Chat > chọn nhân viên hoặc phòng ban để bắt đầu cuộc trò chuyện.",
+    "tags": ["chat", "admin", "nhan vien", "phong ban", "tro chuyen"]
+  },
+  {
+    "id": 27,
+    "question": "Xem tin nhắn chưa đọc ở đâu?",
+    "answer": "Trong màn Chat, các cuộc trò chuyện có tin nhắn chưa đọc sẽ hiển thị badge số. Bấm vào để xem và đánh dấu đã đọc.",
+    "tags": ["chat", "unread", "chua doc", "badge", "tin nhan moi"]
+  },
+  {
+    "id": 28,
+    "question": "Cập nhật thông tin cá nhân ở đâu?",
+    "answer": "Vào Hồ sơ > Chỉnh sửa, cập nhật thông tin như số điện thoại, địa chỉ, email. Lưu ý một số thông tin cần Admin duyệt.",
+    "tags": ["profile", "cap nhat", "thong tin", "ca nhan", "chinh sua"]
+  },
+  {
+    "id": 29,
+    "question": "Quên mật khẩu thì làm sao?",
+    "answer": "Trên màn đăng nhập, bấm Quên mật khẩu, nhập email/username. Hệ thống sẽ gửi link đặt lại mật khẩu qua email hoặc liên hệ Admin.",
+    "tags": ["password", "forgot", "quen", "reset", "dat lai"]
+  },
+  {
+    "id": 30,
+    "question": "Thông báo nghỉ phép được duyệt ở đâu?",
+    "answer": "Thông báo sẽ hiện trong màn Thông báo và có thể gửi qua email. Bạn cũng có thể kiểm tra trạng thái trong Danh sách đơn nghỉ.",
+    "tags": ["notification", "leave", "approval", "duyet", "thong bao"]
+  },
+  {
+    "id": 31,
+    "question": "Đơn nghỉ phép bị từ chối có thể gửi lại không?",
+    "answer": "Có, bạn có thể tạo đơn mới sau khi xem lý do từ chối. Điều chỉnh thông tin (ngày, lý do) và gửi lại để được xem xét.",
+    "tags": ["leave", "reject", "gui lai", "tao don moi", "dieu chinh"]
+  },
+  {
+    "id": 32,
+    "question": "Nghỉ ốm cần giấy tờ gì?",
+    "answer": "Nghỉ ốm (SICK) thường cần giấy khám bệnh hoặc xác nhận y tế. Upload ảnh/chứng từ khi tạo đơn hoặc gửi cho HR sau khi duyệt.",
+    "tags": ["leave", "sick", "giay to", "chung tu", "kham benh"]
+  },
+  {
+    "id": 33,
+    "question": "Chấm công sai giờ thì sửa thế nào?",
+    "answer": "Nhân viên không thể tự sửa. Báo Admin/HR kèm lý do và thời gian đúng. Admin sẽ cập nhật bản ghi chấm công.",
+    "tags": ["attendance", "sai", "sua", "admin", "thoi gian", "chinh sua"]
+  },
+  {
+    "id": 34,
+    "question": "QR code chấm công ở đâu?",
+    "answer": "QR code thường được dán tại cửa ra vào, phòng làm việc, hoặc Admin cung cấp. Nếu không thấy, liên hệ Admin để lấy mã QR.",
+    "tags": ["attendance", "qr", "code", "ma qr", "o dau"]
+  },
+  {
+    "id": 35,
+    "question": "Chấm công có cần GPS không?",
+    "answer": "Có, hệ thống yêu cầu GPS để xác nhận bạn đang ở đúng vị trí. Bật định vị trên điện thoại và cho phép ứng dụng truy cập vị trí.",
+    "tags": ["attendance", "gps", "dinh vi", "vi tri", "bat"]
+  },
+  {
+    "id": 36,
+    "question": "Xem số ngày nghỉ còn lại?",
+    "answer": "Vào màn Nghỉ phép, xem phần Số ngày còn lại hoặc liên hệ HR để biết chính xác số ngày nghỉ phép năm còn lại.",
+    "tags": ["leave", "so ngay", "con lai", "nghi phep", "kiem tra"]
+  },
+  {
+    "id": 37,
+    "question": "Lương có thưởng không?",
+    "answer": "Thưởng tùy theo quy định công ty và hiệu suất. Xem trong Bảng lương chi tiết, phần Thưởng. Nếu không có, liên hệ HR.",
+    "tags": ["payroll", "salary", "thuong", "quy dinh", "hieu suat"]
+  },
+  {
+    "id": 38,
+    "question": "Bảo hiểm được khấu trừ bao nhiêu?",
+    "answer": "Bảo hiểm thường khấu trừ theo % lương cơ bản (BHXH, BHYT, BHTN). Xem chi tiết trong Bảng lương > phần Khấu trừ.",
+    "tags": ["payroll", "bao hiem", "khau tru", "bhxh", "bhyt", "bhtn"]
+  },
+  {
+    "id": 39,
+    "question": "Chat nhóm có được không?",
+    "answer": "Hiện tại hệ thống hỗ trợ chat 1-1 và chat theo phòng ban. Admin có thể tạo nhóm chat nếu cần. Liên hệ Admin để biết thêm.",
+    "tags": ["chat", "nhom", "group", "phong ban", "1-1"]
+  },
+  {
+    "id": 40,
+    "question": "Xóa tin nhắn trong chat được không?",
+    "answer": "Hiện tại không thể xóa tin nhắn đã gửi. Nếu gửi nhầm, thông báo người nhận hoặc liên hệ Admin nếu cần xóa khẩn cấp.",
+    "tags": ["chat", "xoa", "delete", "tin nhan", "gui nham"]
+  },
+  {
+    "id": 41,
+    "question": "Thông báo có thể xóa không?",
+    "answer": "Có, bạn có thể đánh dấu đã đọc hoặc xóa thông báo trong màn Thông báo. Vuốt trái hoặc bấm menu để xóa.",
+    "tags": ["notification", "xoa", "delete", "danh dau", "da doc"]
+  },
+  {
+    "id": 42,
+    "question": "Đăng xuất ở đâu?",
+    "answer": "Vào Hồ sơ/Cài đặt > Đăng xuất. Hoặc bấm menu ở góc trên phải màn hình chính để tìm tùy chọn đăng xuất.",
+    "tags": ["logout", "dang xuat", "profile", "cai dat", "thoat"]
+  },
+  {
+    "id": 43,
+    "question": "Ứng dụng bị lỗi thì làm sao?",
+    "answer": "Thử đóng và mở lại app, kiểm tra kết nối mạng. Nếu vẫn lỗi, liên hệ Admin/IT support kèm mô tả lỗi và ảnh chụp màn hình.",
+    "tags": ["error", "loi", "bug", "support", "admin", "it"]
+  },
+  {
+    "id": 44,
+    "question": "Cập nhật ứng dụng ở đâu?",
+    "answer": "Vào App Store (iOS) hoặc Google Play (Android), tìm ứng dụng và bấm Cập nhật. Hoặc Admin sẽ thông báo khi có phiên bản mới.",
+    "tags": ["update", "cap nhat", "app", "version", "moi"]
+  },
+  {
+    "id": 45,
+    "question": "Chấm công ngoài giờ có được không?",
+    "answer": "Chấm công ngoài giờ tùy quy định công ty. Nếu được phép làm thêm giờ, Admin sẽ cấu hình. Liên hệ Admin để biết quy định cụ thể.",
+    "tags": ["attendance", "ngoai gio", "overtime", "tang ca", "quy dinh"]
+  },
+  {
+    "id": 46,
+    "question": "Nghỉ phép khẩn cấp thì làm sao?",
+    "answer": "Tạo đơn nghỉ phép ngay, chọn loại phù hợp và ghi rõ LÝ DO KHẨN CẤP. Sau đó gọi điện hoặc chat trực tiếp với quản lý để thông báo.",
+    "tags": ["leave", "khan cap", "emergency", "ngay", "quan ly"]
+  },
+  {
+    "id": 47,
+    "question": "Xem thông tin phòng ban ở đâu?",
+    "answer": "Vào Hồ sơ > xem phần Phòng ban, hoặc trong màn Danh sách nhân viên (nếu có quyền). Admin có thể xem tất cả phòng ban.",
+    "tags": ["profile", "phong ban", "department", "thong tin", "danh sach"]
+  },
+  {
+    "id": 48,
+    "question": "Liên hệ HR như thế nào?",
+    "answer": "Qua Chat nội bộ (tìm HR trong danh sách), email, hoặc gọi điện. Thông tin liên hệ HR thường có trong màn Hồ sơ hoặc Thông báo.",
+    "tags": ["hr", "lien he", "contact", "chat", "email", "dien thoai"]
+  },
+  {
+    "id": 49,
+    "question": "Xem lịch làm việc ở đâu?",
+    "answer": "Vào màn Chấm công hoặc Lịch làm việc (nếu có). Bạn có thể xem lịch theo tuần/tháng để biết ngày làm việc và nghỉ.",
+    "tags": ["schedule", "lich", "lam viec", "ngay", "tuan", "thang"]
+  },
+  {
+    "id": 50,
+    "question": "Nghỉ phép có lương không?",
+    "answer": "Nghỉ phép năm (ANNUAL) và nghỉ ốm (SICK) thường có lương. Nghỉ cá nhân (PERSONAL) và nghỉ không lương (UNPAID) không có lương. Xem quy định công ty.",
+    "tags": ["leave", "co luong", "annual", "sick", "personal", "unpaid"]
+  },
+  {
+    "id": 51,
+    "question": "Chat với Admin được không?",
+    "answer": "Có, nhân viên có thể chat với Admin. Vào Chat > tìm Admin trong danh sách hoặc tạo cuộc trò chuyện mới với Admin.",
+    "tags": ["chat", "admin", "nhan vien", "tro chuyen", "co the"]
+  },
+  {
+    "id": 52,
+    "question": "Thông báo đơn nghỉ bị từ chối ở đâu?",
+    "answer": "Thông báo sẽ hiện trong màn Thông báo và có thể gửi qua email. Mở chi tiết đơn nghỉ để xem lý do từ chối do quản lý ghi.",
+    "tags": ["notification", "leave", "reject", "tu choi", "thong bao", "ly do"]
+  },
+  {
+    "id": 53,
+    "question": "Sao không chấm công được?",
+    "answer": "Kiểm tra: mạng internet, GPS đã bật, đứng đúng vị trí, mã QR còn hiệu lực, camera hoạt động. Nếu vẫn lỗi, báo Admin.",
+    "tags": ["attendance", "khong duoc", "loi", "kiem tra", "mang", "gps", "qr"]
+  },
+  {
+    "id": 54,
+    "question": "Xem báo cáo chấm công tháng?",
+    "answer": "Vào màn Chấm công > Báo cáo, chọn tháng/năm. Bạn sẽ thấy tổng số giờ làm, số ngày công, số lần đi muộn/về sớm (nếu có).",
+    "tags": ["attendance", "bao cao", "thang", "tong gio", "ngay cong", "xem"]
+  },
+  {
+    "id": 55,
+    "question": "Lương tháng trước chưa nhận?",
+    "answer": "Kiểm tra Bảng lương > tháng trước. Nếu không có hoặc số tiền sai, liên hệ HR/Admin ngay kèm chứng từ để được giải quyết.",
+    "tags": ["payroll", "salary", "thang truoc", "chua nhan", "sai", "hr", "admin"]
+  },
+  {
+    "id": 56,
+    "question": "Đổi email trong hồ sơ?",
+    "answer": "Vào Hồ sơ > Chỉnh sửa > Đổi email. Lưu ý email thường dùng để đăng nhập và nhận thông báo, cần xác thực khi đổi.",
+    "tags": ["profile", "email", "doi", "chinh sua", "xac thuc"]
+  },
+  {
+    "id": 57,
+    "question": "Chat có gửi được video không?",
+    "answer": "Hiện tại chỉ hỗ trợ gửi ảnh và file. Video có thể upload dưới dạng file nếu dung lượng dưới 5MB. Liên hệ Admin nếu cần tính năng gửi video.",
+    "tags": ["chat", "video", "file", "anh", "dung luong", "5mb"]
+  },
+  {
+    "id": 58,
+    "question": "Xem thông báo cũ ở đâu?",
+    "answer": "Vào màn Thông báo, kéo xuống để xem các thông báo cũ hơn. Bạn có thể lọc theo loại (nghỉ phép, chấm công, lương...) nếu có tính năng này.",
+    "tags": ["notification", "cu", "xem", "loc", "loai", "keo xuong"]
+  },
+  {
+    "id": 59,
+    "question": "Nghỉ phép có thể nghỉ nửa ngày không?",
+    "answer": "Có, khi tạo đơn nghỉ phép, bạn có thể chọn nghỉ cả ngày hoặc nửa ngày (sáng/chiều). Chọn thời gian bắt đầu-kết thúc phù hợp.",
+    "tags": ["leave", "nua ngay", "sang", "chieu", "thoi gian", "chon"]
+  },
+  {
+    "id": 60,
+    "question": "Chấm công đi muộn có bị trừ lương không?",
+    "answer": "Tùy quy định công ty. Thường đi muộn quá số phút quy định sẽ bị trừ lương hoặc ghi nhận. Xem quy định trong Thông báo hoặc liên hệ HR.",
+    "tags": ["attendance", "di muon", "tru luong", "quy dinh", "phut", "ghi nhan"]
+  },
+  {
+    "id": 61,
+    "question": "Xin chào, bạn có thể giúp gì?",
+    "answer": "Xin chào! Tôi có thể giúp bạn về: nghỉ phép, chấm công, bảng lương, chat nội bộ, thông báo, hồ sơ và các tính năng khác. Hãy hỏi tôi bất cứ điều gì!",
+    "tags": ["chao", "xin chao", "help", "giup", "huong dan", "tinh nang"]
+  },
+  {
+    "id": 62,
+    "question": "Cảm ơn bạn",
+    "answer": "Không có gì! Nếu cần thêm hỗ trợ, cứ hỏi tôi nhé. Chúc bạn một ngày làm việc tốt lành!",
+    "tags": ["cam on", "thank you", "khong co gi", "ho tro", "chuc"]
+  },
+  {
+    "id": 63,
+    "question": "Tính năng nào có trong app?",
+    "answer": "App có các tính năng: Chấm công QR, Nghỉ phép, Bảng lương, Chat nội bộ, Thông báo, Hồ sơ, Hỏi đáp nhanh (chatbot). Khám phá từng mục để biết chi tiết!",
+    "tags": ["tinh nang", "features", "app", "cham cong", "nghi phep", "luong", "chat"]
+  },
+  {
+    "id": 64,
+    "question": "Làm sao sử dụng app?",
+    "answer": "Đăng nhập bằng tài khoản được cấp > Chọn tính năng cần dùng (Chấm công, Nghỉ phép, Lương, Chat...) > Thao tác theo hướng dẫn. Nếu gặp khó khăn, hỏi tôi hoặc liên hệ Admin.",
+    "tags": ["huong dan", "su dung", "dang nhap", "tai khoan", "thao tac", "kho khan"]
+  },
+  {
+    "id": 65,
+    "question": "App có bảo mật không?",
+    "answer": "Có, app sử dụng xác thực token, mã hóa dữ liệu, và yêu cầu đăng nhập. Không chia sẻ tài khoản với người khác. Đổi mật khẩu định kỳ để bảo mật tốt hơn.",
+    "tags": ["bao mat", "security", "token", "ma hoa", "dang nhap", "mat khau"]
+  },
+  {
+    "id": 66,
+    "question": "Công ty có bao nhiêu phòng ban?",
+    "answer": "Hãy hỏi tôi 'công ty có bao nhiêu phòng ban' hoặc 'danh sách phòng ban' để xem thông tin cập nhật từ hệ thống.",
+    "tags": ["phong ban", "department", "so luong", "bao nhieu", "danh sach", "cong ty"]
+  }
+]
+
+
+
+
+

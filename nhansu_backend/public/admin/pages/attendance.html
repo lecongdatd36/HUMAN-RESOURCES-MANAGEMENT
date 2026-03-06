@@ -1,0 +1,295 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Quản lý Chấm công - Admin</title>
+
+    <link href="../vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+    <link href="../css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="../vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
+</head>
+
+<body id="page-top">
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="../index.html">
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-users-cog"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">Quản lý Nhân Sự</div>
+            </a>
+
+            <hr class="sidebar-divider my-0">
+
+            <li class="nav-item">
+                <a class="nav-link" href="../index.html">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider">
+
+            <div class="sidebar-heading">Quản lý</div>
+
+            <li class="nav-item">
+                <a class="nav-link" href="employees.html">
+                    <i class="fas fa-fw fa-users"></i>
+                    <span>Nhân viên</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="departments.html">
+                    <i class="fas fa-fw fa-building"></i>
+                    <span>Phòng ban</span>
+                </a>
+            </li>
+
+            <li class="nav-item active">
+                <a class="nav-link" href="attendance.html">
+                    <i class="fas fa-fw fa-clock"></i>
+                    <span>Chấm công</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="salary-grades.html">
+                    <i class="fas fa-fw fa-layer-group"></i>
+                    <span>Bậc lương</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="payroll.html">
+                    <i class="fas fa-fw fa-dollar-sign"></i>
+                    <span>Lương</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="leave-requests.html">
+                    <i class="fas fa-fw fa-calendar-times"></i>
+                    <span>Nghỉ phép</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="notifications.html">
+                    <i class="fas fa-fw fa-bell"></i>
+                    <span>Thông báo</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider d-none d-md-block">
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+        </ul>
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small admin-name">Admin</span>
+                                <i class="fas fa-user-circle fa-2x"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <a class="dropdown-item logout-btn" href="#">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Đăng xuất
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Page Content -->
+                <div class="container-fluid">
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Quản lý Chấm công</h1>
+                        <div>
+                            <button class="btn btn-warning mr-2" data-toggle="modal" data-target="#ensureRecordsModal" title="Tạo bản ghi vắng mặt cho nhân viên chưa có bản ghi">
+                                <i class="fas fa-sync-alt"></i> Cập nhật bản ghi
+                            </button>
+                            <button class="btn btn-success" data-toggle="modal" data-target="#createQRModal">
+                                <i class="fas fa-qrcode"></i> Tạo QR Code
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- QR Code Display Cards with Canvas -->
+                    <div class="row mb-4">
+                        <div class="col-lg-6">
+                            <div class="card border-left-success shadow h-100">
+                                <div class="card-header py-3 bg-success text-white">
+                                    <h6 class="m-0 font-weight-bold">
+                                        <i class="fas fa-sign-in-alt"></i> QR Check-In
+                                    </h6>
+                                </div>
+                                <div class="card-body text-center">
+                                    <div id="qrCodeIn" class="mb-3" style="display: inline-block;"></div>
+                                    <div class="h6 mb-1 font-weight-bold text-gray-800" id="currentQRIn">—</div>
+                                    <div class="text-xs text-muted mb-2" id="currentQRInExpiry">—</div>
+                                    <button class="btn btn-sm btn-success"
+                                        onclick="downloadQR('qrCodeIn', 'QR_CheckIn')">
+                                        <i class="fas fa-download"></i> Tải QR
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="card border-left-info shadow h-100">
+                                <div class="card-header py-3 bg-info text-white">
+                                    <h6 class="m-0 font-weight-bold">
+                                        <i class="fas fa-sign-out-alt"></i> QR Check-Out
+                                    </h6>
+                                </div>
+                                <div class="card-body text-center">
+                                    <div id="qrCodeOut" class="mb-3" style="display: inline-block;"></div>
+                                    <div class="h6 mb-1 font-weight-bold text-gray-800" id="currentQROut">—</div>
+                                    <div class="text-xs text-muted mb-2" id="currentQROutExpiry">—</div>
+                                    <button class="btn btn-sm btn-info"
+                                        onclick="downloadQR('qrCodeOut', 'QR_CheckOut')">
+                                        <i class="fas fa-download"></i> Tải QR
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DataTable -->
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Lịch sử Chấm công</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="attendanceTable" width="100%" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Nhân viên</th>
+                                            <th>Ngày làm việc</th>
+                                            <th>Giờ vào</th>
+                                            <th>Giờ ra</th>
+                                            <th>Tổng giờ</th>
+                                            <th>Ghi chú</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Data will be loaded via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy; Quản lý Nhân Sự 2025</span>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Create QR Modal -->
+    <div class="modal fade" id="createQRModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tạo QR Code thủ công</h5>
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <form id="createQRForm">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label>Loại QR <span class="text-danger">*</span></label>
+                            <select class="form-control" name="type" required>
+                                <option value="IN">Check-In (Vào)</option>
+                                <option value="OUT">Check-Out (Ra)</option>
+                            </select>
+                        </div>
+                        <p class="text-muted small">
+                            <i class="fas fa-info-circle"></i> QR code cũ cùng loại sẽ bị hủy khi tạo mới.
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-primary">Tạo QR</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ensure Attendance Records Modal -->
+    <div class="modal fade" id="ensureRecordsModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Cập nhật bản ghi chấm công</h5>
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <form id="ensureRecordsForm">
+                    <div class="modal-body">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> Tạo bản ghi vắng mặt cho tất cả nhân viên chưa có bản ghi chấm công trong ngày được chọn.
+                        </div>
+                        <div class="form-group">
+                            <label>Chọn ngày <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="ensureRecordsDate" required>
+                            <small class="form-text text-muted">Để trống để dùng ngày hôm nay</small>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-warning">
+                            <i class="fas fa-sync-alt"></i> Cập nhật
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../vendor/jquery/jquery.min.js"></script>
+    <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="../js/sb-admin-2.min.js"></script>
+    <script src="../vendor/datatables/jquery.dataTables.min.js"></script>
+    <script src="../vendor/datatables/dataTables.bootstrap4.min.js"></script>
+    <!-- QRCode.js library for generating QR codes (LOCAL) -->
+    <script src="../vendor/qrcodejs/qrcode.min.js"></script>
+    <script src="../assets/js/auth.js?v=6"></script>
+    <script src="../assets/js/attendance.js?v=7"></script>
+</body>
+
+</html>

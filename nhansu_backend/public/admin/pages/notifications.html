@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Quản lý Thông báo - Admin</title>
+
+    <!-- Font + Template -->
+    <link href="../vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet">
+    <link href="../css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="../vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
+</head>
+
+<body id="page-top">
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="../index.html">
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-users-cog"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">Quản lý Nhân Sự</div>
+            </a>
+
+            <hr class="sidebar-divider my-0">
+
+            <li class="nav-item">
+                <a class="nav-link" href="../index.html">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider">
+
+            <div class="sidebar-heading">Quản lý</div>
+
+            <li class="nav-item">
+                <a class="nav-link" href="employees.html">
+                    <i class="fas fa-fw fa-users"></i>
+                    <span>Nhân viên</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="departments.html">
+                    <i class="fas fa-fw fa-building"></i>
+                    <span>Phòng ban</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="attendance.html">
+                    <i class="fas fa-fw fa-clock"></i>
+                    <span>Chấm công</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="salary-grades.html">
+                    <i class="fas fa-fw fa-layer-group"></i>
+                    <span>Bậc lương</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="payroll.html">
+                    <i class="fas fa-fw fa-dollar-sign"></i>
+                    <span>Lương</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="leave-requests.html">
+                    <i class="fas fa-fw fa-calendar-times"></i>
+                    <span>Nghỉ phép</span>
+                </a>
+            </li>
+
+            <li class="nav-item active">
+                <a class="nav-link" href="notifications.html">
+                    <i class="fas fa-fw fa-bell"></i>
+                    <span>Thông báo</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider d-none d-md-block">
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+        </ul>
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small admin-name">Admin</span>
+                                <i class="fas fa-user-circle fa-2x"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <a class="dropdown-item logout-btn" href="#">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Đăng xuất
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Page Content -->
+                <div class="container-fluid">
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">📢 Quản lý Thông báo</h1>
+                        <button class="btn btn-primary" data-toggle="modal" data-target="#createNotificationModal">
+                            <i class="fas fa-plus"></i> Tạo thông báo mới
+                        </button>
+                    </div>
+
+                    <!-- Notifications Table -->
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                            <h6 class="m-0 font-weight-bold text-primary">Danh sách Thông báo</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="notificationsTable" width="100%"
+                                    cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Tiêu đề</th>
+                                            <th>Nội dung</th>
+                                            <th>Loại</th>
+                                            <th>Phòng ban</th>
+                                            <th>Ngày tạo</th>
+                                            <th>Hành động</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="notificationsList">
+                                        <!-- Data loaded by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy; Quản lý Nhân Sự 2025</span>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Create Notification Modal -->
+    <div class="modal fade" id="createNotificationModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">📢 Tạo thông báo mới</h5>
+                    <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                </div>
+                <form id="createNotificationForm" enctype="multipart/form-data">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label>Tiêu đề <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="notificationTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nội dung <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="notificationContent" rows="5" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Hình ảnh (tùy chọn)</label>
+                            <input type="file" class="form-control-file" id="notificationImage" accept="image/*">
+                            <small class="form-text text-muted">Chọn hình ảnh để đính kèm thông báo</small>
+                            <div id="imagePreview" class="mt-2" style="display: none;">
+                                <img id="previewImg" src="" alt="Preview" style="max-width: 100%; max-height: 200px; border-radius: 5px;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Gửi thông báo
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Notification Modal -->
+    <div class="modal fade" id="editNotificationModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">✏️ Chỉnh sửa thông báo</h5>
+                    <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                </div>
+                <form id="editNotificationForm" enctype="multipart/form-data">
+                    <input type="hidden" id="editNotificationId">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label>Tiêu đề <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="editNotificationTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nội dung <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="editNotificationContent" rows="5" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Hình ảnh (tùy chọn)</label>
+                            <input type="file" class="form-control-file" id="editNotificationImage" accept="image/*">
+                            <small class="form-text text-muted">Chọn hình ảnh mới để thay thế (để trống nếu giữ nguyên)</small>
+                            <div id="editImagePreview" class="mt-2">
+                                <img id="editPreviewImg" src="" alt="Current image" style="max-width: 100%; max-height: 200px; border-radius: 5px; display: none;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Lưu thay đổi
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../vendor/jquery/jquery.min.js"></script>
+    <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="../vendor/datatables/jquery.dataTables.min.js"></script>
+    <script src="../vendor/datatables/dataTables.bootstrap4.min.js"></script>
+    <script src="../js/sb-admin-2.min.js"></script>
+    <script src="../assets/js/auth.js?v=1"></script>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        const token = localStorage.getItem('adminToken');
+
+        // Load notifications on page load
+        $(document).ready(function () {
+            if (!token) {
+                window.location.href = '../login.html';
+                return;
+            }
+            loadNotifications();
+        });
+
+        // Load all notifications
+        async function loadNotifications() {
+            try {
+                const response = await fetch(`${API_URL}/admin/notifications`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) throw new Error('Failed to load notifications');
+
+                const result = await response.json();
+                const notifications = result.data || result;
+                displayNotifications(notifications);
+            } catch (error) {
+                console.error('Error loading notifications:', error);
+                alert('Lỗi khi tải danh sách thông báo');
+            }
+        }
+
+        // Display notifications in table
+        function displayNotifications(notifications) {
+            const tbody = $('#notificationsList');
+            tbody.empty();
+
+            if (notifications.length === 0) {
+                tbody.append(`
+                    <tr>
+                        <td colspan="7" class="text-center">Chưa có thông báo nào</td>
+                    </tr>
+                `);
+                return;
+            }
+
+            notifications.forEach(notif => {
+                const typeBadge = notif.type === 'COMPANY'
+                    ? '<span class="badge badge-primary">Toàn công ty</span>'
+                    : '<span class="badge badge-info">Phòng ban</span>';
+
+                const departmentName = notif.department_name || '-';
+                const createdAt = new Date(notif.created_at).toLocaleString('vi-VN');
+                const contentPreview = notif.content.length > 50
+                    ? notif.content.substring(0, 50) + '...'
+                    : notif.content;
+
+                const title = String(notif.title).replace(/'/g, "&apos;");
+                const content = String(notif.content).replace(/'/g, "&apos;");
+                
+                // Check if notification has image
+                const hasImage = notif.has_image ? `<i class="fas fa-image text-info" title="Có hình ảnh"></i>` : '';
+
+                tbody.append(`
+                    <tr>
+                        <td>${notif.id}</td>
+                        <td><strong>${notif.title}</strong> ${hasImage}</td>
+                        <td>${contentPreview}</td>
+                        <td>${typeBadge}</td>
+                        <td>${departmentName}</td>
+                        <td>${createdAt}</td>
+                        <td>
+                            <button class="btn btn-sm btn-info mr-1" onclick="viewNotificationImage(${notif.id})" ${!notif.has_image ? 'disabled' : ''} title="Xem hình ảnh">
+                                <i class="fas fa-image"></i>
+                            </button>
+                            <button class="btn btn-sm btn-warning mr-1" onclick="openEditModal(${notif.id}, '${title}', '${content}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteNotification(${notif.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `);
+            });
+        }
+
+        // Preview image when selected
+        $('#notificationImage').on('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    $('#previewImg').attr('src', e.target.result);
+                    $('#imagePreview').show();
+                };
+                reader.readAsDataURL(file);
+            } else {
+                $('#imagePreview').hide();
+            }
+        });
+
+        // Create new notification
+        $('#createNotificationForm').on('submit', async function (e) {
+            e.preventDefault();
+
+            const title = $('#notificationTitle').val().trim();
+            const content = $('#notificationContent').val().trim();
+            const imageFile = $('#notificationImage')[0].files[0];
+
+            if (!title || !content) {
+                alert('Vui lòng nhập đầy đủ thông tin');
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('title', title);
+                formData.append('content', content);
+                if (imageFile) {
+                    formData.append('image', imageFile);
+                }
+
+                const response = await fetch(`${API_URL}/admin/notifications`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    alert(data.message || 'Lỗi khi tạo thông báo');
+                    return;
+                }
+
+                alert('✅ Tạo thông báo thành công!');
+                $('#createNotificationModal').modal('hide');
+                $('#createNotificationForm')[0].reset();
+                $('#imagePreview').hide();
+                loadNotifications();
+            } catch (error) {
+                console.error('Error creating notification:', error);
+                alert('Lỗi khi tạo thông báo');
+            }
+        });
+
+        // Open edit modal
+        function openEditModal(id, title, content) {
+            $('#editNotificationId').val(id);
+            $('#editNotificationTitle').val(title);
+            $('#editNotificationContent').val(content);
+            $('#editNotificationImage').val('');
+            
+            // Load current image if exists
+            const imgUrl = `${API_URL}/admin/notifications/${id}/image?t=${Date.now()}`;
+            $('#editPreviewImg').attr('src', imgUrl).on('error', function() {
+                $(this).hide();
+            }).on('load', function() {
+                $(this).show();
+            });
+            
+            $('#editNotificationModal').modal('show');
+        }
+
+        // Preview new image when selected in edit modal
+        $('#editNotificationImage').on('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    $('#editPreviewImg').attr('src', e.target.result).show();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Update notification
+        $('#editNotificationForm').on('submit', async function (e) {
+            e.preventDefault();
+
+            const id = $('#editNotificationId').val();
+            const title = $('#editNotificationTitle').val().trim();
+            const content = $('#editNotificationContent').val().trim();
+            const imageFile = $('#editNotificationImage')[0].files[0];
+
+            if (!title || !content) {
+                alert('Vui lòng nhập đầy đủ thông tin');
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('title', title);
+                formData.append('content', content);
+                if (imageFile) {
+                    formData.append('image', imageFile);
+                }
+
+                const response = await fetch(`${API_URL}/admin/notifications/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    alert(data.message || 'Lỗi khi cập nhật thông báo');
+                    return;
+                }
+
+                alert('✅ Cập nhật thông báo thành công!');
+                $('#editNotificationModal').modal('hide');
+                loadNotifications();
+            } catch (error) {
+                console.error('Error updating notification:', error);
+                alert('Lỗi khi cập nhật thông báo');
+            }
+        });
+
+        // Delete notification
+        async function deleteNotification(id) {
+            if (!confirm('Bạn có chắc muốn xóa thông báo này?')) return;
+
+            try {
+                const response = await fetch(`${API_URL}/admin/notifications/${id}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    alert(data.message || 'Lỗi khi xóa thông báo');
+                    return;
+                }
+
+                alert('✅ Xóa thông báo thành công!');
+                loadNotifications();
+            } catch (error) {
+                console.error('Error deleting notification:', error);
+                alert('Lỗi khi xóa thông báo');
+            }
+        }
+
+        // View notification image
+        function viewNotificationImage(id) {
+            const imgUrl = `${API_URL}/admin/notifications/${id}/image?t=${Date.now()}`;
+            const modal = `
+                <div class="modal fade" id="imageModal" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Hình ảnh thông báo</h5>
+                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                            </div>
+                            <div class="modal-body text-center">
+                                <img src="${imgUrl}" alt="Notification image" style="max-width: 100%; border-radius: 5px;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'300\'%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\' fill=\'%23999\'%3EKhông có hình ảnh%3C/text%3E%3C/svg%3E'">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            $('body').append(modal);
+            $('#imageModal').modal('show');
+            $('#imageModal').on('hidden.bs.modal', function() {
+                $(this).remove();
+            });
+        }
+
+        // Logout handler
+        $(document).ready(function () {
+            $('.logout-btn').on('click', function (e) {
+                e.preventDefault();
+                localStorage.removeItem('adminToken');
+                localStorage.removeItem('adminInfo');
+                window.location.href = '../login.html';
+            });
+        });
+    </script>
+</body>
+
+</html>
